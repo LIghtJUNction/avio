@@ -247,6 +247,18 @@ mod tests {
     }
 
     #[test]
+    fn test_map_pixel_format_yuv444p10le() {
+        let format = map_pixel_format(ff_sys::AVPixelFormat_AV_PIX_FMT_YUV444P10LE as i32);
+        assert_eq!(format, PixelFormat::Yuv444p10le);
+    }
+
+    #[test]
+    fn test_map_pixel_format_yuva444p10le() {
+        let format = map_pixel_format(ff_sys::AVPixelFormat_AV_PIX_FMT_YUVA444P10LE as i32);
+        assert_eq!(format, PixelFormat::Yuva444p10le);
+    }
+
+    #[test]
     fn test_map_pixel_format_unknown() {
         // Use a pixel format that's not explicitly mapped
         let format = map_pixel_format(ff_sys::AVPixelFormat_AV_PIX_FMT_PAL8 as i32);
